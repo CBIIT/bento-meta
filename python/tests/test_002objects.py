@@ -224,6 +224,40 @@ def test_some_object_methods():
     assert e.get_label() == "relationship"
 
 
+def test_property_range_accessor():
+    prop = Property(
+        {
+            "handle": "age",
+            "minimum": 0,
+            "maximum": 120,
+        }
+    )
+
+    assert prop.minimum == 0
+    assert prop.maximum == 120
+    assert prop.exclusive_minimum is None
+    assert prop.exclusive_maximum is None
+    assert prop.range == {
+        "min": 0,
+        "max": 120,
+    }
+
+
+def test_property_range_accessor_with_exclusive_bounds():
+    prop = Property(
+        {
+            "handle": "percentage",
+            "minimum": 0,
+            "exclusive_maximum": 100,
+        }
+    )
+
+    assert prop.range == {
+        "min": 0,
+        "exclMax": 100,
+    }
+
+
 def test_get_key_prop() -> None:
     """Test get_key_prop() method."""
     pk1 = Property({"handle": "major_key", "is_key": True})

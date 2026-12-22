@@ -141,6 +141,10 @@ class Property(Entity):
         "concept": "object",
         "value_set": "object",
         "_parent_handle": "simple",
+        "minimum": "simple",
+        "maximum": "simple",
+        "exclusive_minimum": "simple",
+        "exclusive_maximum": "simple",
     }
     mapspec_: ClassVar[
         dict[str, str | dict[str, str] | dict[str, dict[str, str | set[str]]] | None]
@@ -163,6 +167,10 @@ class Property(Entity):
             "is_strict": "is_strict",
             "_parent_handle": "_parent_handle",
             "version": "version",
+            "minimum": "minimum",
+            "maximum": "maximum",
+            "exclusive_minimum": "exclusive_minimum",
+            "exclusive_maximum": "exclusive_maximum",
         },
         "relationship": {
             "concept": {"rel": ":has_concept>", "end_cls": "Concept"},
@@ -210,6 +218,17 @@ class Property(Entity):
         if self.value_set:
             return [self.terms[x].value for x in self.terms]
         return None
+
+    @property
+    def range(self) -> dict:
+        """Return the numerical range defined for this property."""
+        values = {
+            "min": self.minimum,
+            "max": self.maximum,
+            "exclMin": self.exclusive_minimum,
+            "exclMax": self.exclusive_maximum,
+        }
+        return {key: value for key, value in values.items() if value is not None}
 
 
 class Edge(Entity):
